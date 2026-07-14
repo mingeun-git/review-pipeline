@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: review-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: review_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - review-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  collector:
+    build: .
+    container_name: review-collector
+    environment:
+      DB_PASSWORD: ${DB_ROOT_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  review-data:

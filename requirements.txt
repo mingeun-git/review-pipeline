@@ -1,0 +1,6 @@
+pandas==2.1.4
+sqlalchemy==2.0.25
+pymysql==1.1.0
+cryptography==42.0.2
+google-play-scraper==1.2.7
+transformers==4.39.3
